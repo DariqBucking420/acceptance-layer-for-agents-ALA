@@ -424,7 +424,7 @@ the verifier, and the conformance suite evolve in public.
 Two domain examples follow. The mechanics are identical in every domain; only
 the vocabulary differs.
 
-#### D.1 Software change
+#### C.1 Software change
 
 Work order:
 ```json
@@ -466,7 +466,7 @@ unapproved dependency). Verdict: not accepted. The dependency is removed and
 the order resubmitted; the second pass reads all PASS and the change is
 signed.
 
-#### D.2 Factory production
+#### C.2 Factory production
 
 Work order (under the ALA-Manufacturing profile):
 ```json
