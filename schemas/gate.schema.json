@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALA Gate Reading",
+  "type": "object",
+  "required": [
+    "gate_id",
+    "decision",
+    "rationale"
+  ],
+  "properties": {
+    "gate_id": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "artifact_hash": {
+      "type": "string"
+    },
+    "appeal_path": {
+      "type": "string",
+      "description": "Human adjudication route for this reading"
+    }
+  }
+}

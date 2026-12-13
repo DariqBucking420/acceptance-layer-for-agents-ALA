@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use ALA in research or due diligence, please cite it as below."
+type: software
+title: "Acceptance Layer for Agents (ALA)"
+version: 1.0.0-draft
+date-released: 2026-12-13
+authors:
+  - family-names: "Xiong"
+    given-names: "Bernie"
+    affiliation: "University of Melbourne / TTG-LINE"
+    orcid: "https://orcid.org/0009-0001-3857-5614"
+license: MIT
+repository-code: "https://github.com/DariqBucking420/acceptance-layer-for-agents-ALA"
+abstract: >-
+  An open protocol for the employer-side governance of AI labor: how work is
+  commissioned, how results are accepted, and how every step leaves evidence.
+  The SLA for the agent era — measured not in uptime, but in evidence.

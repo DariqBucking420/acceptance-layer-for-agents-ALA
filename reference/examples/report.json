@@ -1,0 +1,11 @@
+{
+  "order_ref": "w-fix-234",
+  "readings": [
+    {"criterion_id": "c1", "value": "100% (41/41)"},
+    {"criterion_id": "c2", "value": "clean"},
+    {"criterion_id": "c3", "value": "+1 dependency: left-pad"}
+  ],
+  "unknown_declarations": [],
+  "produced_at": "2026-12-13T15:00:00Z",
+  "signature": "sha16:9a02..44"
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALA Stop-Line Report",
+  "type": "object",
+  "required": [
+    "order_ref",
+    "readings",
+    "produced_at",
+    "signature"
+  ],
+  "properties": {
+    "order_ref": {
+      "type": "string"
+    },
+    "readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion_id",
+          "value"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "evidence_chain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "artifact_hash"
+        ],
+        "properties": {
+          "artifact_hash": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object"
+    },
+    "unknown_declarations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Criteria provably unverifiable this run; MUST NOT be reported as PASS"
+    },
+    "failure_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature": {
+      "type": "string",
+      "description": "Fingerprint of this report; append-only ledgers record, never predict"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+[
+  {"gate_id": "tests", "decision": "PASS", "rationale": "41/41 payments suite", "artifact_hash": "sha16:d2..", "appeal_path": "L2"},
+  {"gate_id": "diff-domain", "decision": "PASS", "rationale": "scope containment clean", "artifact_hash": "sha16:d2..", "appeal_path": "L2"},
+  {"gate_id": "dependency-delta", "decision": "FAIL", "rationale": "+1 unapproved dependency", "artifact_hash": "sha16:d2..", "appeal_path": "L2"}
+]

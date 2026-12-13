@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALA Work Order",
+  "type": "object",
+  "required": [
+    "work_order_id",
+    "issuer",
+    "worker_ref",
+    "task_package",
+    "stop_line_policy",
+    "conflict_domain"
+  ],
+  "properties": {
+    "work_order_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "issuer": {
+      "type": "string",
+      "description": "Principal identifier; MUST be a human sign-off authority"
+    },
+    "worker_ref": {
+      "type": "string",
+      "description": "Worker identity (CLI path, ACP registry id, or adapter id)"
+    },
+    "task_package": {
+      "type": "object",
+      "required": [
+        "order",
+        "blueprints",
+        "acceptance_criteria"
+      ],
+      "properties": {
+        "order": {
+          "type": "string",
+          "description": "What to do; explicit named scope. Anything unnamed is parked, never improvised."
+        },
+        "blueprints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ref"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/criterion"
+          }
+        }
+      }
+    },
+    "stop_line_policy": {
+      "type": "string",
+      "enum": [
+        "on_criteria_met",
+        "on_unreachable",
+        "on_stop_condition"
+      ]
+    },
+    "conflict_domain": {
+      "type": "string",
+      "default": "project-root",
+      "description": "File-set this order touches; overlapping domains serialize"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "signed",
+        "queued",
+        "active",
+        "green",
+        "hold",
+        "audited",
+        "delivered",
+        "failed",
+        "retired"
+      ],
+      "description": "canonical state token (§3.5); optional at issuance"
+    }
+  },
+  "$defs": {
+    "criterion": {
+      "type": "object",
+      "required": [
+        "id",
+        "reading",
+        "target"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "reading": {
+          "type": "string",
+          "description": "Machine-checkable measurement name"
+        },
+        "target": {
+          "type": "string",
+          "description": "The value that counts as done; MUST be falsifiable"
+        },
+        "gate": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

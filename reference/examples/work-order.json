@@ -1,0 +1,16 @@
+{
+  "work_order_id": "w-fix-234",
+  "issuer": "po:principal-1",
+  "worker_ref": "cli:claude-code",
+  "task_package": {
+    "order": "Fix defect #234 in the payment retry path. Scope: src/payments/** only.",
+    "blueprints": [{"ref": "spec/retry.md", "hash": "sha16:41ce..07"}],
+    "acceptance_criteria": [
+      {"id": "c1", "reading": "test_pass_rate", "target": "100% on payments suite"},
+      {"id": "c2", "reading": "diff_domain", "target": "touches only src/payments/**"},
+      {"id": "c3", "reading": "dependency_delta", "target": "0 new dependencies"}
+    ]
+  },
+  "stop_line_policy": "on_criteria_met",
+  "conflict_domain": "src/payments/"
+}
