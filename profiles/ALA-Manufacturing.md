@@ -28,7 +28,7 @@ State machine mapping (MES ↔ ALA):
 |---|---|---|
 | Created | draft | — |
 | Released | signed | Released only after sign-off |
-| InProgress | running | — |
+| InProgress | active | — |
 | Completed | audited / delivered | Only via 10.1.5 writers |
 | Held | HOLD | See 10.1.3 |
 | Aborted | failed / retired | With stop-line report on file |
